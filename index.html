@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>crud system with dom</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="./index.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+
+    <!-- MDB -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.2.0/mdb.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- modal native code ----------------------------------- -->
+    <!-- use on click closeModal() for close modal screen -->
+    <div class="myModal" onclick="closeModal()">
+      <!-- use  -event.stopPropagation()to stop Propagation()-->
+      <div class="content" onclick="event.stopPropagation()">
+        <div
+          class="d-flex align-items-center gap-3 pt-3 flex-column shadow rounded border p-3"
+        >
+          <div class="modal-header">
+            <h5 class="modal-title" id="exampleModalLabel3">Edit Phone Data</h5>
+          </div>
+          <input
+            id="phoneNameEdit"
+            class="form-control"
+            type="text"
+            placeholder="Enter new Phone Name"
+          />
+          <input
+            id="phonePriceEdit"
+            class="form-control"
+            type="number"
+            placeholder="Enter new Phone Price"
+          />
+          <input
+            id="phoneQtyEdit"
+            class="form-control"
+            type="number"
+            placeholder="Enter new Phone Qty"
+          />
+
+          <button class="btn btn-info col-12" onclick="ubdateData()">
+            Save new Edit
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!--modal  from bootstrap- --------------------------------------- -->
+    <div class="container d-flex gap-3 flex-column pt-3">
+      <!-- Button trigger -->
+      <button
+        type="button"
+        data-mdb-button-init
+        data-mdb-ripple-init
+        class="btn btn-primary"
+        data-mdb-modal-init
+        data-mdb-target="#staticBackdrop3"
+      >
+        Add New Phone
+      </button>
+      <div
+        class="modal fade"
+        id="staticBackdrop3"
+        tabindex="-1"
+        aria-labelledby="exampleModalLabel3"
+        aria-hidden="true"
+      >
+        <div class="modal-dialog d-flex justify-content-center">
+          <div class="modal-content w-80">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel3">Add New Phone</h5>
+            </div>
+            <div class="modal-body p-4">
+              <div
+                class="d-flex align-items-center gap-3 pt-3 flex-column shadow rounded border p-3"
+              >
+                <input
+                  id="phoneName"
+                  class="form-control"
+                  type="text"
+                  placeholder="Enter new Phone Name"
+                />
+                <input
+                  id="phonePrice"
+                  class="form-control"
+                  type="number"
+                  placeholder="Enter new Phone Price"
+                />
+                <input
+                  id="phoneQty"
+                  class="form-control"
+                  type="number"
+                  placeholder="Enter new Phone Qty"
+                />
+
+                <button class="btn btn-primary col-12" onclick="addNewPhone()">
+                  Add New Phone
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <table class="table table-striped">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Phone Name</th>
+            <th>Phone Price</th>
+            <th>Phone Qty</th>
+            <th>Phone Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <script src="./index.js"></script>
+    <script
+      type="text/javascript"
+      src="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/9.2.0/mdb.umd.min.js"
+    ></script>
+  </body>
+</html>
